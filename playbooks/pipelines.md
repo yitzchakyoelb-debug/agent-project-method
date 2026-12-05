@@ -25,3 +25,6 @@
 
 ## Lessons
 - 2026-12-05 An ordering dependency ("run B after A") must not become a success gate: launch B when A ends, whatever its exit code, plus one alert line.
+- 2026-12-05 A producer that generates names, ids or files for another component must apply that component's validation rule itself (length, charset); otherwise retries silently grow until the consumer refuses them, and dependent jobs chained on the refused one fail too.
+- 2026-12-05 A hand-off that needs an exact machine keyword will be missed by humans and agents alike; when the payload itself is unambiguous (e.g. it carries a budget line), infer the action from it instead of waiting and alerting.
+- 2026-12-05 A scheduler or control-loop script must reject unknown flags and drop to dry-run when it cannot see the environment it acts on; asking such a script for "--help" must never execute a live tick.

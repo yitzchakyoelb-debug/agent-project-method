@@ -44,3 +44,7 @@ Rules:
 4. The default applies after a timeout unless it touches a reserved area (models, safety limits, permanent stops).
 
 ## Lessons
+- 2026-12-05 A "lock held for N hours" check that samples only whether the lock is held will alarm on a busy worker that releases and re-takes it between samples; key the hold time to a stamp the worker writes at each release.
+- 2026-12-05 When a counting rule is tightened, log the reset as a rule change with the old and new totals in the same entry; otherwise the next metric run reads the drop to zero as a collapse and negative per-unit costs.
+- 2026-12-05 Terminal states of a request (done, failed, cancelled, closed, superseded) must be one set owned by one function; a check that lists only two of them relaunches work someone deliberately cancelled.
+- 2026-12-05 Route work by capability (credentials, lab access) first and ownership second; an item routed to an owner who cannot run it waits silently behind the gate while the owner idles.

@@ -16,3 +16,4 @@
 - Never print whole config or env files: secrets land in run logs.
 
 ## Lessons
+- 2026-12-05 For "who calls X / what does changing X affect", give agents a local code-graph lookup (explain = callers with their enclosing function, affected = transitive impact) behind a one-file wrapper: AST-only, no network, graph rebuilt only when a source file is newer than it, built from a copied corpus (some graph tools write into the source dir). Tell agents to use it before grep and never for catalogs/JSON or free-text graph queries (those return truncated noise).

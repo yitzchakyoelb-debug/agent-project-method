@@ -33,3 +33,5 @@ a default, model/effort mismatches. Keep the ranking and mark prior items fixed/
 
 ## Lessons
 - 2026-12-05 A publication gate's denylist must live outside the published tree (git-ignored) and the gate must fail closed without it: a published denylist leaks the very words it hides.
+- 2026-12-05 If a launch request can carry its own instructions, let the runner materialize the missing instruction file from it rather than wait on a "file missing" state that only a human notices.
+- 2026-12-05 An independent auditor from another model provider, given read-only access and no shared context, finds false-success loopholes the manager and the improvement agent miss; run it daily and verify its top findings before fixing.

@@ -29,3 +29,4 @@ Too strong = money wasted on mechanical work; too weak = work redone. Mechanical
 strongest tier. Never run tool builders on the manager's model pool: when they drain it, the manager goes down.
 
 ## Lessons
+- 2026-12-06 When tokens per touched item fall but tokens per new item stay flat, the effort has moved to re-proving old items; track both numbers, not one.

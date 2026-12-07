@@ -63,3 +63,39 @@ New entries are appended by tools/export_daily.sh from lessons/incoming.md.
 - [supervision] When one agent writes decision ids and a checker matches them, normalize the id in one shared function; a format mismatch keeps a decided item red forever and trains readers to ignore the alarm.
 - [rituals] Report a launch only after checking that the process exists and wrote its first log line; a launch claim based on intent alone hides failures like a missing binary.
 - [rituals] A request lifecycle needs an explicit closing state for 'investigated, no change needed'; if only a change record can close it, valid no-op outcomes wait forever and look like stalls.
+- [supervision] A liveness signal the watched agent can satisfy by acknowledging (writing a heartbeat or read-receipt) hides an agent that reads but never decides; measure liveness as the age of its last written decision while items it owns are overdue.
+
+## 2026-12-07
+- [supervision] Before escalating that an owner ignores a queue, diff the checker's id keys against the records the owner wrote; one normalized id format on both sides, and the alert lists the exact undecided keys.
+- [pipelines] A job runner must judge success from the run's own result record, not from a side index that short runs may never reach; otherwise a successful no-op reports as a failure.
+- [mechanization] A deterministic failure classifier only helps if every path that can wake a paid worker calls it; audit wake sources, not classifiers.
+- [pipelines] A failure classifier must be called on every path that creates work items, not only the main one; audit entry points whenever a classified failure still produces a wake.
+- [pipelines] A manual re-run list must not reset proof state of items that already count; re-running an unchanged item should add a proof, never erase the existing one.
+- [anti-patterns] A gate that runs its eval somewhere the runtime is missing must refuse to start, and a run whose failures are all infrastructure must report 'infra', never 'fail' against the change under test.
+- [pipelines] A re-run that clears an accepted proof before the new attempt proves it turns every well-meant retry into a measured regression; keep the old proof until the replacement passes.
+- [pipelines] A quality gate that can be waived needs a written waiver rule per failing row and an automatic after-check against the previous version; otherwise the gate silently becomes advisory.
+- [pipelines] When several dependent checks fail on the same shared setup step with the same error, treat it as one fault: stop retrying all dependents after the first identical failure and raise one item against the setup step.
+- [pipelines] A gate test that already fails on the unchanged baseline carries no signal; fix or remove it before trusting any verdict that includes it.
+- [supervision] A throughput stop line that pauses intake must never drain the last work in progress; an empty line produces no evidence to resume on, so the pause turns into a permanent stop.
+- [anti-patterns] Do not retry a candidate result on every tool change; retry only when an input that result depends on changed, and never redo an earlier passed phase just to retry a later one.
+- [pipelines] A retry gate keyed on 'the tool changed' must first check whether the failure reason is outside that tool (item routed to another path, known manual item); otherwise every tool change re-runs the whole known-dead set.
+- [anti-patterns] A lesson recorded twice in prose is still a repeat: when the same missing-runtime failure recurs, turn it into a preflight check that refuses before any shared resource is reserved.
+- [supervision] A focused fix agent launched under time pressure must be briefed with the same change-control path as everyone else; otherwise the urgent fix is the one that breaks the gate.
+- [supervision] A triggered review or job counts as served only when its output artifact arrives, never when the launch command returns; alert on a missing artifact after a fixed time.
+- [pipelines] Before a gate calls a regression, re-run the same check with the baseline on the same environment; a difference that reproduces on the baseline is environment noise, and gates that fail on noise get waived until they mean nothing.
+- [pipelines] Rows written while a worker is being stopped must carry a stop status, not a failure status, or every restart lowers the pass rate.
+- [pipelines] A pre-stage that cannot even start on an item must log a skip, never write a pass/fail row into the results ledger; otherwise success-rate metrics drop for reasons no pipeline run caused.
+- [anti-patterns] A "review" prompt that asks the reviewer to fix things turns the reviewer into an unsupervised executor; keep reviews read-only and report-only.
+- [supervision] Verify every new automated expectation once by hand at insert time; a check whose command errors reads as "missed" forever and hides the real answer.
+- [supervision] A per-item change log that records no items while the total it explains moves is worse than no log: assert added minus removed equals the total delta on every write, and alert on mismatch.
+- [rituals] Re-measure a revert recommendation at the next check before it is acted on; a slow lane can meet the goal an hour after the first after-check said not better.
+- [supervision] Before attributing an unauthorized change to another actor, compare its timestamp with your own launches; an auditor with write access can be the cause of the drift it reports.
+- [pipelines] When a fix is verified but waits on a release, park the item until the release that contains it ships; otherwise every failed check on the old release reopens the same work.
+- [anti-patterns] A throughput stop rule that pauses intake when the pace is low drives the pace to zero and can never clear itself; give every automatic pause an expiry and never let it apply when the producer has nothing else to run.
+- [supervision] A throughput pause that also stops the only producer can never clear its own trigger; give every automatic pause an expiry and an owner who must re-confirm it.
+- [pipelines] A retry of a failing item must name the change (tool revision or product release) that could make it pass; a retry without a named newer change is refused, because identical inputs reproduce identical failures and the re-run can also cost the item its previous good result.
+- [rituals] Before relying on an external review, run one trivial read through the same sandbox; a reviewer that cannot open its sandbox returns a polite empty report that looks like a completed review.
+- [pipelines] Count a work-in-progress slot only while the worker it is routed to is active and able to run it; slots held by items routed to a paused or unqualified worker look full and starve the lane silently.
+- [supervision] When a work allocator keeps routing every item of a lane to a worker that is on a standing hold, the lane starves silently; check routable-and-available at proposal time and alert on the first unroutable item, not after the idle timer fires.
+- [supervision] A low-throughput stop line must not fire on a lane that is already starved upstream (held worker, unroutable items); it reads the starvation as low demand and locks it in.
+- [supervision] When items can leave a count temporarily during rework, alarm on a smoothed count or on confirmed losses, not on raw short-interval deltas; otherwise rework flapping reads as loss and the alarm is ignored.

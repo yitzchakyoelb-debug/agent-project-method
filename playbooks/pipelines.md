@@ -39,3 +39,17 @@
 - 2026-12-06 When two routing rules (who owns the work, who holds the resource) are enforced in separate places, a fallback in one sends work to someone the other forbids; route with one function that requires both, and when none qualifies emit one decision instead of an item.
 - 2026-12-06 A failure class that recurs after every retry is not infrastructure; after the third identical retry failure, reclassify it as a missing precondition and fix the environment or the test setup.
 - 2026-12-06 A gate that requires the live tree to equal the frozen baseline deadlocks every candidate as soon as anyone edits the live tree; make the live tree unwritable except by the promote step instead of only detecting drift.
+- 2026-12-07 A job runner must judge success from the run's own result record, not from a side index that short runs may never reach; otherwise a successful no-op reports as a failure.
+- 2026-12-07 A failure classifier must be called on every path that creates work items, not only the main one; audit entry points whenever a classified failure still produces a wake.
+- 2026-12-07 A manual re-run list must not reset proof state of items that already count; re-running an unchanged item should add a proof, never erase the existing one.
+- 2026-12-07 A re-run that clears an accepted proof before the new attempt proves it turns every well-meant retry into a measured regression; keep the old proof until the replacement passes.
+- 2026-12-07 A quality gate that can be waived needs a written waiver rule per failing row and an automatic after-check against the previous version; otherwise the gate silently becomes advisory.
+- 2026-12-07 When several dependent checks fail on the same shared setup step with the same error, treat it as one fault: stop retrying all dependents after the first identical failure and raise one item against the setup step.
+- 2026-12-07 A gate test that already fails on the unchanged baseline carries no signal; fix or remove it before trusting any verdict that includes it.
+- 2026-12-07 A retry gate keyed on 'the tool changed' must first check whether the failure reason is outside that tool (item routed to another path, known manual item); otherwise every tool change re-runs the whole known-dead set.
+- 2026-12-07 Before a gate calls a regression, re-run the same check with the baseline on the same environment; a difference that reproduces on the baseline is environment noise, and gates that fail on noise get waived until they mean nothing.
+- 2026-12-07 Rows written while a worker is being stopped must carry a stop status, not a failure status, or every restart lowers the pass rate.
+- 2026-12-07 A pre-stage that cannot even start on an item must log a skip, never write a pass/fail row into the results ledger; otherwise success-rate metrics drop for reasons no pipeline run caused.
+- 2026-12-07 When a fix is verified but waits on a release, park the item until the release that contains it ships; otherwise every failed check on the old release reopens the same work.
+- 2026-12-07 A retry of a failing item must name the change (tool revision or product release) that could make it pass; a retry without a named newer change is refused, because identical inputs reproduce identical failures and the re-run can also cost the item its previous good result.
+- 2026-12-07 Count a work-in-progress slot only while the worker it is routed to is active and able to run it; slots held by items routed to a paused or unqualified worker look full and starve the lane silently.

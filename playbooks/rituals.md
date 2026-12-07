@@ -41,3 +41,5 @@ a default, model/effort mismatches. Keep the ranking and mark prior items fixed/
 - 2026-12-06 A request queue that marks a file handled by its last status line must not accept in-place edits: an appended fix under a terminal status is silently ignored, so terminal requests should be moved out of the queue and resubmission must create a new file.
 - 2026-12-06 Report a launch only after checking that the process exists and wrote its first log line; a launch claim based on intent alone hides failures like a missing binary.
 - 2026-12-06 A request lifecycle needs an explicit closing state for 'investigated, no change needed'; if only a change record can close it, valid no-op outcomes wait forever and look like stalls.
+- 2026-12-07 Re-measure a revert recommendation at the next check before it is acted on; a slow lane can meet the goal an hour after the first after-check said not better.
+- 2026-12-07 Before relying on an external review, run one trivial read through the same sandbox; a reviewer that cannot open its sandbox returns a polite empty report that looks like a completed review.

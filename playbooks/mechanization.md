@@ -38,3 +38,4 @@ The classifier output has a reader in the same change.
 - 2026-12-05 When a mechanical runner already re-checks every new artifact, do not also tell the model worker to run that check on a shared, rate-limited resource: it waits, reports blocked, and inflates the blocked share. Let the worker hand off the artifact and the runner own the check.
 - 2026-12-05 A timer that releases a gated work class to the LLM workers "after N hours without a fix" must exclude classes waiting on a human decision; otherwise the workers pre-empt the decision with many identical guesses.
 - 2026-12-05 When a fix's trigger depends on state that the fix itself changes (e.g. "act if artifact X is missing" while acting creates X), verify the tick after it acts, not only the first one.
+- 2026-12-07 A deterministic failure classifier only helps if every path that can wake a paid worker calls it; audit wake sources, not classifiers.

@@ -60,3 +60,15 @@ Rules:
 - 2026-12-06 Open every report and review with the output delta (finished units per line per window); activity, cost and liveness metrics only explain a bad output number and never stand in for it.
 - 2026-12-06 Two automatic checks must not contradict each other: a check that restarts a worker onto newer code must first require the check that the newer code passed its gate.
 - 2026-12-06 When one agent writes decision ids and a checker matches them, normalize the id in one shared function; a format mismatch keeps a decided item red forever and trains readers to ignore the alarm.
+- 2026-12-06 A liveness signal the watched agent can satisfy by acknowledging (writing a heartbeat or read-receipt) hides an agent that reads but never decides; measure liveness as the age of its last written decision while items it owns are overdue.
+- 2026-12-07 Before escalating that an owner ignores a queue, diff the checker's id keys against the records the owner wrote; one normalized id format on both sides, and the alert lists the exact undecided keys.
+- 2026-12-07 A throughput stop line that pauses intake must never drain the last work in progress; an empty line produces no evidence to resume on, so the pause turns into a permanent stop.
+- 2026-12-07 A focused fix agent launched under time pressure must be briefed with the same change-control path as everyone else; otherwise the urgent fix is the one that breaks the gate.
+- 2026-12-07 A triggered review or job counts as served only when its output artifact arrives, never when the launch command returns; alert on a missing artifact after a fixed time.
+- 2026-12-07 Verify every new automated expectation once by hand at insert time; a check whose command errors reads as "missed" forever and hides the real answer.
+- 2026-12-07 A per-item change log that records no items while the total it explains moves is worse than no log: assert added minus removed equals the total delta on every write, and alert on mismatch.
+- 2026-12-07 Before attributing an unauthorized change to another actor, compare its timestamp with your own launches; an auditor with write access can be the cause of the drift it reports.
+- 2026-12-07 A throughput pause that also stops the only producer can never clear its own trigger; give every automatic pause an expiry and an owner who must re-confirm it.
+- 2026-12-07 When a work allocator keeps routing every item of a lane to a worker that is on a standing hold, the lane starves silently; check routable-and-available at proposal time and alert on the first unroutable item, not after the idle timer fires.
+- 2026-12-07 A low-throughput stop line must not fire on a lane that is already starved upstream (held worker, unroutable items); it reads the starvation as low demand and locks it in.
+- 2026-12-07 When items can leave a count temporarily during rework, alarm on a smoothed count or on confirmed losses, not on raw short-interval deltas; otherwise rework flapping reads as loss and the alarm is ignored.

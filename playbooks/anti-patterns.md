@@ -65,3 +65,8 @@ Ranked roughly by cost observed on one project with ~10 agents over two weeks. E
 - 2026-12-06 An offset-based reader of an append-only file must handle the file shrinking (rewrite or rotation): if size < offset, re-read from the start and rely on idempotent matching. Otherwise every later record is skipped and nothing errors.
 - 2026-12-06 A queue that rejects a request for a missing flag the slot always implies creates silent dead work; infer the implied flag instead of rejecting, and make every rejection visible to the requester's next check.
 - 2026-12-06 A budget or hold rule must state its token unit in code (uncached plus output, or cost); summing cached input inflates usage about 50x and trips the rule after a handful of runs instead of the intended dozens.
+- 2026-12-07 A gate that runs its eval somewhere the runtime is missing must refuse to start, and a run whose failures are all infrastructure must report 'infra', never 'fail' against the change under test.
+- 2026-12-07 Do not retry a candidate result on every tool change; retry only when an input that result depends on changed, and never redo an earlier passed phase just to retry a later one.
+- 2026-12-07 A lesson recorded twice in prose is still a repeat: when the same missing-runtime failure recurs, turn it into a preflight check that refuses before any shared resource is reserved.
+- 2026-12-07 A "review" prompt that asks the reviewer to fix things turns the reviewer into an unsupervised executor; keep reviews read-only and report-only.
+- 2026-12-07 A throughput stop rule that pauses intake when the pace is low drives the pace to zero and can never clear itself; give every automatic pause an expiry and never let it apply when the producer has nothing else to run.

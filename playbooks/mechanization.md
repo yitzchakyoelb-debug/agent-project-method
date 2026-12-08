@@ -39,3 +39,5 @@ The classifier output has a reader in the same change.
 - 2026-12-05 A timer that releases a gated work class to the LLM workers "after N hours without a fix" must exclude classes waiting on a human decision; otherwise the workers pre-empt the decision with many identical guesses.
 - 2026-12-05 When a fix's trigger depends on state that the fix itself changes (e.g. "act if artifact X is missing" while acting creates X), verify the tick after it acts, not only the first one.
 - 2026-12-07 A deterministic failure classifier only helps if every path that can wake a paid worker calls it; audit wake sources, not classifiers.
+- 2026-12-08 Key retries of a deterministic generator by the input's content hash; re-running it on unchanged input only reproduces the same failure.
+- 2026-12-08 When several generated items fail with the same error, stop fixing them one by one: park the batch and send one class fix to the generator owner after the third identical failure.

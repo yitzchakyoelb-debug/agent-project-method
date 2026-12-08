@@ -72,3 +72,9 @@ Rules:
 - 2026-12-07 When a work allocator keeps routing every item of a lane to a worker that is on a standing hold, the lane starves silently; check routable-and-available at proposal time and alert on the first unroutable item, not after the idle timer fires.
 - 2026-12-07 A low-throughput stop line must not fire on a lane that is already starved upstream (held worker, unroutable items); it reads the starvation as low demand and locks it in.
 - 2026-12-07 When items can leave a count temporarily during rework, alarm on a smoothed count or on confirmed losses, not on raw short-interval deltas; otherwise rework flapping reads as loss and the alarm is ignored.
+- 2026-12-08 A hold written by one mechanism and lifted by another must leave a record of who lifted it; check that a hold set by a cost guard still exists before trusting it, and alert when the held worker runs anyway.
+- 2026-12-08 An approval is not a mitigation: when an approved fix has not started one cycle after approval, apply the zero-code stop-gap (park or skip the affected items) by default instead of waiting for the build.
+- 2026-12-08 When a counted total drops, attribute each removed item before raising an alarm: a drop caused by the contract removing unproven items is a correction, not a regression.
+- 2026-12-08 A rate alarm computed from a cached hourly snapshot must refresh the snapshot (or compare with a live count) before it fires; otherwise it reports zero progress for up to an hour after work resumed.
+- 2026-12-08 Announce a state change only from the record that proves it (the pointer file, the log line of the swap), never from the decision to make it; a "done" message written from intent hides a failed step.
+- 2026-12-08 When the same proposal is repeated three runs without a decision, stop repeating it: escalate once to an outside reviewer and propose deleting the cause (remove the queued work) rather than adding another gate.

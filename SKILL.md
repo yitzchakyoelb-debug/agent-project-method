@@ -68,3 +68,6 @@ that check the product. Measure the LLM share of work and push it down run over 
 The improvement agent acts alone on reversible, small changes (queue priority, holds with expiry, generator
 fixes, tool briefs) with a backup and a log line. Reserved for the owner: model/effort changes, stopping an
 agent permanently, safety limits (quota stops, lab safety, secrets).
+Before filing any OWNER DECISION / owner question (manager channel, improvement log, inbox): run
+`python3 bin/owner_decided.py <topic words>`. Exit 0 = already decided in logs/board-intake-decisions.txt -> do not
+ask again; cite the decision line and report only whether it was carried out. Exit 1 = file the question.

@@ -99,3 +99,29 @@ New entries are appended by tools/export_daily.sh from lessons/incoming.md.
 - [supervision] When a work allocator keeps routing every item of a lane to a worker that is on a standing hold, the lane starves silently; check routable-and-available at proposal time and alert on the first unroutable item, not after the idle timer fires.
 - [supervision] A low-throughput stop line must not fire on a lane that is already starved upstream (held worker, unroutable items); it reads the starvation as low demand and locks it in.
 - [supervision] When items can leave a count temporarily during rework, alarm on a smoothed count or on confirmed losses, not on raw short-interval deltas; otherwise rework flapping reads as loss and the alarm is ignored.
+
+## 2026-12-08
+- [supervision] A hold written by one mechanism and lifted by another must leave a record of who lifted it; check that a hold set by a cost guard still exists before trusting it, and alert when the held worker runs anyway.
+- [pipelines] A drafting or pre-check step must never write rows into the run-result table of the real pipeline; its failures belong in its own log, or every pass-rate reader is skewed.
+- [mechanization] Key retries of a deterministic generator by the input's content hash; re-running it on unchanged input only reproduces the same failure.
+- [anti-patterns] A test sandbox that links its log directory to the live one is not a sandbox: any reader that takes the newest result per item will adopt the sandbox result. Isolate outputs by construction (own directory) and make readers reject results whose provenance points outside the live tree.
+- [anti-patterns] Approving a fix for a running failure loop is not stopping the loop: stop the named items in the same minute (park/skip), then build the general fix; an approval with no start within 15 minutes is itself a missed expectation.
+- [supervision] An approval is not a mitigation: when an approved fix has not started one cycle after approval, apply the zero-code stop-gap (park or skip the affected items) by default instead of waiting for the build.
+- [supervision] When a counted total drops, attribute each removed item before raising an alarm: a drop caused by the contract removing unproven items is a correction, not a regression.
+- [anti-patterns] When a parked item keeps coming back, find which writer re-adds it before adding another park or gate; a reused variable name in a requeue script can silently disable its once-only ledger.
+- [anti-patterns] When a retry storm is fixed, expect the work queue to look empty: the churn was hiding rows whose next step lacks an input nobody owns. Check owners of waiting rows right after the fix.
+- [pipelines] A request that ships a fix must close only on evidence that names that exact fix going live; closing on any neighbouring release lets the defect keep recurring under a done label.
+- [anti-patterns] A fix for a closing rule that accepts the wrong event will itself be closed by that same wrong event if it travels through the broken path; deliver it by a route the bug does not control and verify it by its own effect.
+- [pipelines] Before blaming a candidate for a regression on a fixed evaluation set, check that each known-good row still passes on the current production line; an unstable row turns every gate into a waiver.
+- [pipelines] A proof bound to a hash of the whole source tree is invalidated by every unrelated edit; key each proof on the inputs that item actually reads, or the count flaps with edit frequency instead of with real regressions.
+- [supervision] A rate alarm computed from a cached hourly snapshot must refresh the snapshot (or compare with a live count) before it fires; otherwise it reports zero progress for up to an hour after work resumed.
+- [anti-patterns] A backfill that re-runs items whose inputs cannot have changed fails identically every cycle and silently drags the pass-rate metric; key every retry on a hash of its inputs and skip unchanged ones.
+- [mechanization] When several generated items fail with the same error, stop fixing them one by one: park the batch and send one class fix to the generator owner after the third identical failure.
+- [pipelines] A fixed evaluation row that fails on the baseline itself blocks every candidate; validate eval rows against the current baseline before each gate run and replace failing rows instead of waiving them repeatedly.
+- [anti-patterns] An evaluation row that is waived twice is no longer measuring anything; demote or replace it before the next candidate instead of waiving a third time.
+- [pipelines] A runner should refuse to re-run an artifact whose last run failed a pure format check and whose content hash is unchanged; the author runs the offline checker first, so format errors never cost a full run or a retry slot.
+- [pipelines] A test copy of a pipeline that can write into the live evidence store will poison the live count on every test run; isolate test outputs by construction and have the counter reject evidence whose provenance points outside the live tree.
+- [anti-patterns] A test copy that writes into the shared live result store will eventually change the live score; isolate its outputs before the first run, not after the third leak.
+- [pipelines] A drain that pauses several lanes before a swap must confirm each lane actually honours the pause signal; if one lane keeps starting work, the obedient lane idles for the whole timeout and the swap still fails.
+- [supervision] Announce a state change only from the record that proves it (the pointer file, the log line of the swap), never from the decision to make it; a "done" message written from intent hides a failed step.
+- [supervision] When the same proposal is repeated three runs without a decision, stop repeating it: escalate once to an outside reviewer and propose deleting the cause (remove the queued work) rather than adding another gate.

@@ -41,3 +41,4 @@ The classifier output has a reader in the same change.
 - 2026-12-07 A deterministic failure classifier only helps if every path that can wake a paid worker calls it; audit wake sources, not classifiers.
 - 2026-12-08 Key retries of a deterministic generator by the input's content hash; re-running it on unchanged input only reproduces the same failure.
 - 2026-12-08 When several generated items fail with the same error, stop fixing them one by one: park the batch and send one class fix to the generator owner after the third identical failure.
+- 2026-12-09 A measurement you rebuild by hand every review cycle is a missing feature of the measuring tool; add it there once instead of re-deriving it each time.

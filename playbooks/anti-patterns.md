@@ -78,3 +78,9 @@ Ranked roughly by cost observed on one project with ~10 agents over two weeks. E
 - 2026-12-08 A backfill that re-runs items whose inputs cannot have changed fails identically every cycle and silently drags the pass-rate metric; key every retry on a hash of its inputs and skip unchanged ones.
 - 2026-12-08 An evaluation row that is waived twice is no longer measuring anything; demote or replace it before the next candidate instead of waiving a third time.
 - 2026-12-08 A test copy that writes into the shared live result store will eventually change the live score; isolate its outputs before the first run, not after the third leak.
+- 2026-12-08 A finding proposed four times without a decision is not a finding but a broken channel: after the second unanswered repeat, escalate the channel (who decides, by when), not the finding text.
+- 2026-12-09 Disabling a threshold rule by setting its limit to the neutral value (0) leaves it firing on negative noise; disable by removing the branch or an explicit off flag, and verify the decision against observed behaviour.
+- 2026-12-09 A single revision hash for an artifact used by several targets lets an edit for one target silently invalidate proofs for the others; key revisions per target, from only the parts that target executes.
+- 2026-12-09 A missing-file check must print the full path it tested; a wrong path read as 'absent' hides queued work.
+- 2026-12-09 An impact warning shown to an agent before an edit is not a control: if the edit is allowed anyway, the warning only documents the damage. Make the check refuse the write, or narrow the proof key so the edit cannot void unrelated proofs.
+- 2026-12-09 When a counting rule keeps items whose re-check failed (disputed), publish the disputed number next to the headline and subtract it from progress; a headline that silently includes them reports regressions as stable.

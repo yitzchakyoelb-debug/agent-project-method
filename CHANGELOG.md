@@ -125,3 +125,34 @@ New entries are appended by tools/export_daily.sh from lessons/incoming.md.
 - [pipelines] A drain that pauses several lanes before a swap must confirm each lane actually honours the pause signal; if one lane keeps starting work, the obedient lane idles for the whole timeout and the swap still fails.
 - [supervision] Announce a state change only from the record that proves it (the pointer file, the log line of the swap), never from the decision to make it; a "done" message written from intent hides a failed step.
 - [supervision] When the same proposal is repeated three runs without a decision, stop repeating it: escalate once to an outside reviewer and propose deleting the cause (remove the queued work) rather than adding another gate.
+- [anti-patterns] A finding proposed four times without a decision is not a finding but a broken channel: after the second unanswered repeat, escalate the channel (who decides, by when), not the finding text.
+
+## 2026-12-09
+- [pipelines] A retry list must hold one entry per item and stop when the last two results have the same failure signature; an append-only retry list re-runs the same failure without end.
+- [supervision] A stop rule that pauses new work on a falling metric must ignore transient dips that recover on their own, and must have a release condition the stop itself cannot block; otherwise the pause starves the very progress it waits for.
+- [supervision] A spend hold whose budget restarts at a release should report spend since that release, not 'never succeeded'; the wrong baseline makes the hold look like a fault in the hold.
+- [anti-patterns] Disabling a threshold rule by setting its limit to the neutral value (0) leaves it firing on negative noise; disable by removing the branch or an explicit off flag, and verify the decision against observed behaviour.
+- [pipelines] A measurement redone by hand in a scratch area each cycle will be lost and rebuilt; after the second rebuild, move it into the standard metrics command.
+- [pipelines] Failures classified as deterministic (product error, not flaky) must stop automatic retries after the second identical result; rerunning them only consumes shared capacity.
+- [supervision] When the single decider is silent for several hours, every agent re-reporting the same open items each cycle adds no information; after two silent cycles switch to one short escalation to the next authority and stop repeating the full list.
+- [pipelines] When a proved item is edited, keep the proved version counted until the edited version passes the same proof; swapping first turns every edit into a possible loss.
+- [supervision] Every refusal (not allocated, skipped, parked) must log the rule that refused it; a refusal count without reasons hides which safeguard is starving the system.
+- [supervision] A scheduler that skips work items must write one reason per skipped item (cooling, paused, no eligible worker); a bare 'not allocated' list makes every observer rebuild the scheduler state by hand.
+- [pipelines] When one artifact serves several targets, key its proof per target; a single hash makes work on one target silently revoke proofs on the others and turns progress metrics negative.
+- [anti-patterns] A single revision hash for an artifact used by several targets lets an edit for one target silently invalidate proofs for the others; key revisions per target, from only the parts that target executes.
+- [supervision] Before acting on a named blocker, check it against the authoritative state record; informational log messages are often read as blockers and send work to the wrong place.
+- [pipelines] A WIP limit without an age release lets a few stuck items hold every slot and starve the lane silently; release or park items whose stage age exceeds a fixed bound.
+- [anti-patterns] A missing-file check must print the full path it tested; a wrong path read as 'absent' hides queued work.
+- [anti-patterns] An impact warning shown to an agent before an edit is not a control: if the edit is allowed anyway, the warning only documents the damage. Make the check refuse the write, or narrow the proof key so the edit cannot void unrelated proofs.
+- [pipelines] A work board row's owner and next step must come from the last actual outcome of that step (spec failure, auth needed, infra error), not from which step is missing; rows routed by the missing step sit for days under an owner who sees nothing to run.
+- [supervision] A liveness check must know which workers are scheduled and expected to sleep between runs; flagging every idle gap of a periodic worker produces dozens of alerts and request files that train everyone to ignore the check.
+- [supervision] When the system enters a declared mode that makes an alarm expected (e.g. a freeze), the alarm must read the mode flag in code and go quiet with a reason; otherwise a reasoning agent spends every cycle restating that the alarm is expected.
+- [pipelines] When a counting rule changes, change the written contract, the counter and every checker of the count in the same step; otherwise the monitors turn red on correct numbers and stop being read.
+- [supervision] A rule change that moves a headline metric by more than a normal hour of work must be reported as its own line (rule delta vs work delta), never folded into progress.
+- [pipelines] A second run that ends with the same error text for the same input and the same code is a deterministic defect: stop retrying it and route it to the fix owner instead of spending more test environments.
+- [pipelines] Allocation and admission must read the same fact: a scheduler that assigns work to a worker whose admission gate refuses every start on a shared resource produces silent starvation; release or re-route work after a bounded number of refusals.
+- [pipelines] Validate everything that can be checked statically (spec parse, fixture arguments) before claiming a scarce test resource; a static error retried on a fresh resource fails identically and burns the slot.
+- [mechanization] A measurement you rebuild by hand every review cycle is a missing feature of the measuring tool; add it there once instead of re-deriving it each time.
+- [pipelines] A rerun triggered by an input change must first compare the input fingerprint with the one the last verdict was made on; equal fingerprints mean skip, and a result counter must treat an in-flight rerun as not counted, never as passed.
+- [supervision] When the counting rule changes inside a measurement window, report the rule-change delta separately from progress; a delta that spans a rule change is not evidence of work done.
+- [anti-patterns] When a counting rule keeps items whose re-check failed (disputed), publish the disputed number next to the headline and subtract it from progress; a headline that silently includes them reports regressions as stable.
